@@ -190,6 +190,14 @@ run = [
     'layout floating',
 ]
 
+# 0: Music
+[[on-window-detected]]
+if.app-id = 'com.apple.Music'
+run = [
+    'move-node-to-workspace 0',
+    'layout floating',
+]
+
 # 0: floating fallback. Application-specific routing rules above take
 # precedence; unmatched windows opened in workspace 0 stay here and float.
 [[on-window-detected]]

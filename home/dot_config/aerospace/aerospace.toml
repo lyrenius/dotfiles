@@ -35,6 +35,10 @@ gaps.outer.bottom = 6
 gaps.outer.top = 6
 gaps.outer.right = 6
 
+[workspace-to-monitor-force-assignment]
+    9 = ['secondary', 'main']
+    0 = ['secondary', 'main']
+
 [mode.main.binding]
     # Terminal
     cmd-ctrl-enter = 'exec-and-forget open -a Ghostty'

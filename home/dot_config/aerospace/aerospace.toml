@@ -27,6 +27,19 @@ focus-follows-mouse.enabled = false
 # fallback. Other workspaces exist only while they hold windows.
 persistent-workspaces = ['9', '0', '4']
 
+# Typeless keeps one floating "Status" window (its dictation bar) for
+# its whole life. AeroSpace has no sticky windows, so move that window
+# to whichever workspace gains focus; it is then on screen wherever
+# dictation starts.
+exec-on-workspace-change = ['/bin/bash', '-c', '''
+aerospace list-windows --monitor all --app-bundle-id now.typeless.desktop \
+    --format '%{window-id}|%{window-title}' |
+awk -F'|' '$2 == "Status" { print $1 }' |
+while read -r id; do
+    aerospace move-node-to-workspace --window-id "$id" "$AEROSPACE_FOCUSED_WORKSPACE"
+done
+''']
+
 # Gaps
 gaps.inner.horizontal = 6
 gaps.inner.vertical = 6
@@ -181,6 +194,12 @@ run = 'move-node-to-workspace 9'
 [[on-window-detected]]
 if.app-id = 'com.bytedance.macos.feishu'
 run = 'move-node-to-workspace 9'
+
+# Typeless's dictation bar stays on the workspace it opens in; see
+# exec-on-workspace-change. Its other windows go to 9.
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = now.typeless.desktop && test %{window-title} = Status'
+run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = 'now.typeless.desktop'

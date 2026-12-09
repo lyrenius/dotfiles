@@ -10,6 +10,22 @@ gui:
   showDivergenceFromBaseBranch: arrowAndNumber # ahead/behind main
   filterMode: fuzzy
 
+  # Vira Graphene, the colors nvim uses. lazygit only themes these; file
+  # statuses, hashes and the like use the terminal's ANSI colors.
+  theme:
+    activeBorderColor: ["#80CBC4", bold] # nvim's accent (FloatBorder)
+    inactiveBorderColor: ["#545454"] # nvim's Comment
+    searchingActiveBorderColor: ["#FFCB6B", bold]
+    optionsTextColor: ["#82AAFF"] # nvim's Function
+    selectedLineBgColor: ["#474747"] # nvim's Visual
+    inactiveViewSelectedLineBgColor: ["#363636"]
+    cherryPickedCommitFgColor: ["#212121"]
+    cherryPickedCommitBgColor: ["#89DDFF"]
+    markedBaseCommitFgColor: ["#212121"]
+    markedBaseCommitBgColor: ["#FFCB6B"]
+    unstagedChangesColor: ["#F07178"]
+    defaultFgColor: ["#D9D9D9"] # nvim's Normal
+
 git:
   # `|` cycles through these; the first one is the default.
   diffRenderers:

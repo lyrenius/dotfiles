@@ -23,3 +23,5 @@ __MACOSX/
 .AppleDB
 .AppleDesktop
 .apdisk
+
+**/.claude/settings.local.json

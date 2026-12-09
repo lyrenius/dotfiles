@@ -1,0 +1,47 @@
+# lazygit 0.67. `lazygit --config` prints every default; the options are
+# documented in https://github.com/jesseduffield/lazygit/blob/v0.67.0/docs/Config.md
+
+gui:
+  language: en
+  nerdFontsVersion: "3" # Maple Mono NF CN has the icons
+  showRandomTip: false
+  showCommandLog: false # the `@` menu turns it back on
+  showNumstatInFilesView: true # +12 -3 beside each file
+  showDivergenceFromBaseBranch: arrowAndNumber # ahead/behind main
+  filterMode: fuzzy
+
+git:
+  # `|` cycles through these; the first one is the default.
+  diffRenderers:
+    # The diff panel is too narrow for the side-by-side layout that
+    # ~/.config/git/config turns on, so this one drops it. Click a line number to
+    # open that line in the editor.
+    - name: delta
+      command: >-
+        delta --{{colorScheme}} --paging=never --features=-side-by-side
+        --line-numbers --hyperlinks
+        --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    # For a full-screen diff (`+`).
+    - name: delta side-by-side
+      command: >-
+        delta --{{colorScheme}} --paging=never --side-by-side
+        --line-numbers --hyperlinks
+        --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    # Compares syntax trees: moved code and reformatting read clearly.
+    - name: difftastic
+      type: extDiff
+      command: difft --color=always --background={{colorScheme}} --context={{diffContext}}
+
+  # GitHub's SSH key lives in yubikey-agent, so a fetch every minute would
+  # keep asking for the key. Fetch by hand with `f`.
+  autoFetch: false
+
+os:
+  # Inside nvim's terminal, `e` opens the file in that nvim; elsewhere it
+  # starts a new one.
+  editPreset: nvim-remote
+
+update:
+  method: never # Homebrew upgrades it; leaves only a note in the corner
+
+promptToReturnFromSubprocess: false

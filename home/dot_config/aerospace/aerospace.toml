@@ -202,6 +202,14 @@ run = [
     'layout floating',
 ]
 
+# 0: Mail
+[[on-window-detected]]
+if.app-id = 'com.apple.mail'
+run = [
+    'move-node-to-workspace 0',
+    'layout floating',
+]
+
 # 0: floating fallback. Application-specific routing rules above take
 # precedence; unmatched windows opened in workspace 0 stay here and float.
 [[on-window-detected]]
